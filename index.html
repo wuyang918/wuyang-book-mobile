@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Wuyang Book" />
+  <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+  <title>Wuyang Book</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <style id="wy-lock-css">
+    :root {
+      --l-bg: #f4f5f7;
+      --l-surface: #ffffff;
+      --l-border: rgba(15, 23, 42, 0.09);
+      --l-text: #161b26;
+      --l-muted: #64748b;
+      --l-accent: #161b26;
+      --l-accent-fg: #f8fafc;
+      --l-err: #bf3b3b;
+      --l-input: #f8fafc;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --l-bg: #0e1117;
+        --l-surface: #151a23;
+        --l-border: rgba(226, 232, 240, 0.1);
+        --l-text: #eaedf2;
+        --l-muted: #8b97ab;
+        --l-accent: #e5eaf2;
+        --l-accent-fg: #0e1117;
+        --l-err: #f07171;
+        --l-input: #1c222e;
+      }
+    }
+    [data-theme="dark"] {
+      --l-bg: #0e1117;
+      --l-surface: #151a23;
+      --l-border: rgba(226, 232, 240, 0.1);
+      --l-text: #eaedf2;
+      --l-muted: #8b97ab;
+      --l-accent: #e5eaf2;
+      --l-accent-fg: #0e1117;
+      --l-err: #f07171;
+      --l-input: #1c222e;
+    }
+    [data-theme="light"] {
+      --l-bg: #f4f5f7;
+      --l-surface: #ffffff;
+      --l-border: rgba(15, 23, 42, 0.09);
+      --l-text: #161b26;
+      --l-muted: #64748b;
+      --l-accent: #161b26;
+      --l-accent-fg: #f8fafc;
+      --l-err: #bf3b3b;
+      --l-input: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--l-bg);
+      color: var(--l-text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .lock-wrap {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(24px + env(safe-area-inset-bottom, 0px));
+    }
+    .lock-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--l-surface);
+      border: 1px solid var(--l-border);
+      border-radius: 20px;
+      padding: 28px 24px 24px;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+    }
+    .lock-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .lock-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: #161b26;
+      color: #f4f6fa;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .lock-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .lock-sub {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--l-muted);
+    }
+    .lock-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .lock-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--l-border);
+      background: var(--l-input);
+      color: var(--l-text);
+      font-size: 16px;
+      outline: none;
+      -webkit-appearance: none;
+    }
+    .lock-input:focus {
+      border-color: #2563c9;
+      box-shadow: 0 0 0 3px rgba(37, 99, 201, 0.14);
+    }
+    .lock-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--l-muted);
+      user-select: none;
+      cursor: pointer;
+    }
+    .lock-check input {
+      width: 16px;
+      height: 16px;
+      accent-color: #2563c9;
+    }
+    .lock-btn {
+      height: 46px;
+      border: none;
+      border-radius: 12px;
+      background: var(--l-accent);
+      color: var(--l-accent-fg);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .lock-btn:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+    .lock-msg {
+      min-height: 18px;
+      font-size: 12.5px;
+      color: var(--l-muted);
+      text-align: center;
+    }
+    .lock-msg.err {
+      color: var(--l-err);
+    }
+    .lock-foot {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--l-border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--l-muted);
+      font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="lock-wrap" id="wy-lock-screen">
+    <div class="lock-card">
+      <div class="lock-head">
+        <div class="lock-mark">W</div>
+        <div>
+          <h1 class="lock-title">Wuyang Book</h1>
+          <p class="lock-sub">AES-256-GCM 端到端本地解密</p>
+        </div>
+      </div>
+
+      <form class="lock-form" id="wy-unlock-form" autocomplete="on">
+        <input class="sr-only" type="text" name="username" value="wuyang-cio" autocomplete="username" tabindex="-1" />
+        <input
+          class="lock-input"
+          id="wy-pass-input"
+          name="password"
+          type="password"
+          placeholder="输入主口令（支持 Face ID 自动填充）"
+          autocomplete="current-password"
+          enterkeyhint="go"
+          required
+        />
+        <label class="lock-check">
+          <input type="checkbox" id="wy-remember" checked />
+          <span>在此设备保持解锁（30 天，仅存本机）</span>
+        </label>
+        <button class="lock-btn" id="wy-unlock-btn" type="submit">解锁进入</button>
+        <div class="lock-msg" id="wy-lock-msg"></div>
+      </form>
+
+      <div class="lock-foot">
+        <span>Zero-Knowledge</span>
+        <span id="wy-vault-rev">2026-12-06 23:06 · 5dd06e209c</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+    const STORAGE_KEY = "wy_vault_key_v1";
+    const REMEMBER_MS = 30 * 24 * 60 * 60 * 1000;
+
+    // Apply saved theme immediately on lock screen
+    const savedTheme = localStorage.getItem("wy_theme");
+    if (savedTheme === "dark" || savedTheme === "light") {
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    }
+
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    }
+
+    const msgEl = document.getElementById("wy-lock-msg");
+    const formEl = document.getElementById("wy-unlock-form");
+    const passEl = document.getElementById("wy-pass-input");
+    const rememberEl = document.getElementById("wy-remember");
+    const btnEl = document.getElementById("wy-unlock-btn");
+
+    function setMsg(text, isErr) {
+      if (!msgEl) return;
+      msgEl.textContent = text || "";
+      msgEl.classList.toggle("err", Boolean(isErr));
+    }
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function bytesToB64(bytes) {
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    async function fetchEnvelope() {
+      try {
+        const res = await fetch("./vault.enc?t=" + Date.now(), { cache: "no-store" });
+        if (res.ok) return { env: await res.json(), offline: false };
+      } catch (_e) {}
+      const fallback = await fetch("./vault.enc");
+      if (!fallback.ok) throw new Error("无法获取密文包 (HTTP " + fallback.status + ")");
+      return { env: await fallback.json(), offline: true };
+    }
+
+    async function deriveKey(passphrase, saltBytes, iterations) {
+      const baseKey = await crypto.subtle.importKey(
+        "raw",
+        new TextEncoder().encode(passphrase),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+      return crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: saltBytes, iterations: iterations, hash: "SHA-256" },
+        baseKey,
+        { name: "AES-GCM", length: 256 },
+        true,
+        ["decrypt"]
+      );
+    }
+
+    async function gunzipToString(uint8) {
+      if (typeof DecompressionStream === "undefined") {
+        throw new Error("当前浏览器不支持原生解压，请升级至 iOS 16.4+ Safari");
+      }
+      const ds = new DecompressionStream("gzip");
+      const stream = new Blob([uint8]).stream().pipeThrough(ds);
+      const buf = await new Response(stream).arrayBuffer();
+      return new TextDecoder().decode(buf);
+    }
+
+    async function decryptEnvelope(env, key) {
+      const iv = b64ToBytes(env.iv);
+      const ct = b64ToBytes(env.ct);
+      const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, ct);
+      const plainBytes = new Uint8Array(plainBuf);
+      const jsonStr = env.gz ? await gunzipToString(plainBytes) : new TextDecoder().decode(plainBytes);
+      return JSON.parse(jsonStr);
+    }
+
+    function installVirtualFetch(files) {
+      const origFetch = window.fetch.bind(window);
+      window.fetch = async function (input, init) {
+        const raw = typeof input === "string" ? input : (input && input.url) || "";
+        const clean = raw.split("?")[0].split("#")[0];
+        let norm = clean.replace(/^(\.\.\/|\.\/)+/, "");
+        try { norm = decodeURIComponent(norm); } catch (_e) {}
+        if (norm.startsWith("assets/")) norm = "app/" + norm;
+        if (norm.startsWith("private/") || norm.startsWith("/api/") || norm.startsWith("api/")) {
+          return new Response("", { status: 404, statusText: "Offline Vault" });
+        }
+        if (Object.prototype.hasOwnProperty.call(files, norm)) {
+          const mime = norm.endsWith(".json")
+            ? "application/json; charset=utf-8"
+            : (norm.endsWith(".md") ? "text/markdown; charset=utf-8" : "text/plain; charset=utf-8");
+          return new Response(files[norm], { status: 200, headers: { "Content-Type": mime } });
+        }
+        if (norm.startsWith("data/") || norm.startsWith("knowledge/")) {
+          return new Response("", { status: 404, statusText: "Not Found In Vault" });
+        }
+        return origFetch(input, init);
+      };
+    }
+
+    function mountDashboard(bundle, isOffline) {
+      // Remove lock styles & inject full Dashboard CSS
+      const lockStyle = document.getElementById("wy-lock-css");
+      if (lockStyle) lockStyle.remove();
+      const appStyle = document.createElement("style");
+      appStyle.id = "wy-app-css";
+      appStyle.textContent = bundle.css || "";
+      document.head.appendChild(appStyle);
+
+      // Expose inline logo data URIs & virtual fetch before running app scripts
+      window.__WY_VAULT_MODE__ = true;
+      window.__WY_VAULT_LOGOS__ = bundle.logos || {};
+      installVirtualFetch(bundle.files || {});
+
+      document.title = "Wuyang Invest Book";
+      document.body.innerHTML = bundle.body_html || "";
+
+      // Add mobile PWA Refresh & Lock controls into topbar-right
+      const topRight = document.querySelector(".topbar-right");
+      if (topRight) {
+        const refreshBtn = document.createElement("button");
+        refreshBtn.className = "icon-btn";
+        refreshBtn.id = "btn-vault-refresh";
+        refreshBtn.title = isOffline ? "当前离线缓存模式，联网后点此刷新" : ("快照时间 " + (bundle.built_at || "") + "，点击检查最新密文");
+        refreshBtn.textContent = isOffline ? "离线" : "刷新";
+        refreshBtn.addEventListener("click", function () {
+          location.reload();
+        });
+        topRight.appendChild(refreshBtn);
+
+        const lockBtn = document.createElement("button");
+        lockBtn.className = "icon-btn";
+        lockBtn.id = "btn-vault-lock";
+        lockBtn.title = "立即锁定并清除本机记住的密钥";
+        lockBtn.textContent = "锁定";
+        lockBtn.addEventListener("click", function () {
+          localStorage.removeItem(STORAGE_KEY);
+          location.reload();
+        });
+        topRight.appendChild(lockBtn);
+      }
+
+      // Execute Dashboard scripts sequentially in global scope
+      const scripts = bundle.scripts || [];
+      for (let i = 0; i < scripts.length; i++) {
+        const s = document.createElement("script");
+        s.textContent = scripts[i].code || "";
+        document.body.appendChild(s);
+      }
+    }
+
+    let cachedEnvPromise = null;
+    function getEnv() {
+      if (!cachedEnvPromise) cachedEnvPromise = fetchEnvelope();
+      return cachedEnvPromise;
+    }
+
+    // Try auto-unlock if user opted in on this device
+    async function tryAutoUnlock() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        const saved = JSON.parse(raw);
+        if (!saved || !saved.key || !saved.salt || (saved.exp && Date.now() > saved.exp)) {
+          localStorage.removeItem(STORAGE_KEY);
+          return;
+        }
+        setMsg("正在使用本机密钥自动解锁…", false);
+        btnEl.disabled = true;
+        const res = await getEnv();
+        if (res.env.salt !== saved.salt) {
+          localStorage.removeItem(STORAGE_KEY);
+          setMsg("主口令已更新，请重新输入口令解锁。", false);
+          btnEl.disabled = false;
+          return;
+        }
+        const key = await crypto.subtle.importKey(
+          "raw",
+          b64ToBytes(saved.key),
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["decrypt"]
+        );
+        const bundle = await decryptEnvelope(res.env, key);
+        mountDashboard(bundle, res.offline);
+      } catch (_err) {
+        localStorage.removeItem(STORAGE_KEY);
+        setMsg("", false);
+        btnEl.disabled = false;
+      }
+    }
+
+    formEl.addEventListener("submit", async function (ev) {
+      ev.preventDefault();
+      const pass = (passEl.value || "").trim();
+      if (!pass) {
+        setMsg("请输入主口令", true);
+        return;
+      }
+      btnEl.disabled = true;
+      setMsg("正在本地解密…", false);
+      try {
+        const res = await getEnv();
+        const saltBytes = b64ToBytes(res.env.salt);
+        const key = await deriveKey(pass, saltBytes, res.env.iter || 310000);
+        const bundle = await decryptEnvelope(res.env, key);
+        if (rememberEl && rememberEl.checked) {
+          const rawKey = new Uint8Array(await crypto.subtle.exportKey("raw", key));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            key: bytesToB64(rawKey),
+            salt: res.env.salt,
+            exp: Date.now() + REMEMBER_MS
+          }));
+        } else {
+          localStorage.removeItem(STORAGE_KEY);
+        }
+        passEl.value = "";
+        mountDashboard(bundle, res.offline);
+      } catch (err) {
+        console.error(err);
+        setMsg("口令错误或密文损坏，请重试", true);
+        btnEl.disabled = false;
+        passEl.focus();
+        passEl.select();
+      }
+    });
+
+    if (!window.crypto || !window.crypto.subtle) {
+      setMsg("浏览器加密接口仅支持 HTTPS 或 localhost 访问", true);
+      btnEl.disabled = true;
+      return;
+    }
+
+    tryAutoUnlock();
+  })();
+  </script>
+</body>
+</html>
